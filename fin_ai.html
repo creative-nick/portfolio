@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FinAI — NIQ UX/UI Case Study | Nikhilesh Verma</title>
+    <style>
+    :root {
+      --pink:#2D6DF6;
+      --hot:#2D6DF6;
+      --black:#0d0d11;
+      --panel:#16161b;
+      --muted:#b2b2bd
+    }
+
+    * {
+      box-sizing:border-box
+    }
+
+    html {
+      scroll-behavior:smooth
+    }
+
+    body {
+      margin:0;
+      font-family:Arial,'Segoe UI',sans-serif;
+      color:#17171c;
+      background:#fff;
+      line-height:1.65
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none
+    }
+
+    .container {
+      width:min(1100px,calc(100% - 44px));
+      margin:auto
+    }
+
+    .topbar {
+      height:64px;
+      background:#0e0e12;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 max(22px,calc((100vw - 1100px)/2))
+    }
+
+    .topbar b {
+      font-size:22px
+    }
+
+    .topbar b span,.pink {
+      color:var(--pink)
+    }
+
+    .topbar nav {
+      display:flex;
+      gap:22px;
+      font-size:12px
+    }
+
+    .hero {
+      background:#111016;
+      color:#fff;
+      position:relative;
+      overflow:hidden
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:.82fr 1.18fr;
+      align-items:center;
+      min-height:520px;
+      gap:25px
+    }
+
+    .eyebrow {
+      color:var(--pink);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:11px;
+      font-weight:800
+    }
+
+    .hero h1 {
+      font-size:clamp(58px,7vw,105px);
+      line-height:.94;
+      letter-spacing:-5px;
+      margin:20px 0
+    }
+
+    .hero h2 {
+      font-size:clamp(20px,2.4vw,32px);
+      line-height:1.2;
+      font-weight:500;
+      max-width:470px
+    }
+
+    .hero p {
+      color:#b9b8c1;
+      max-width:450px
+    }
+
+    .hero img {
+      width:115%;
+      max-width:none;
+      display:block;
+      border-radius:8px
+    }
+
+    .badge {
+      display:inline-block;
+      padding:8px 15px;
+      border:1px solid #2D6DF666;
+      border-radius:99px;
+      color:#D6E5FF;
+      font-size:11px;
+      margin-top:15px
+    }
+
+    .section {
+      padding:86px 0
+    }
+
+    .section h2 {
+      font-size:clamp(29px,3.8vw,47px);
+      line-height:1.15;
+      letter-spacing:-1.4px;
+      margin:12px 0 20px
+    }
+
+    .kicker {
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:2.5px;
+      font-weight:850;
+      color:var(--pink)
+    }
+
+    .lead {
+      font-size:18px;
+      max-width:800px;
+      color:#5e5e68
+    }
+
+    .two {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:55px;
+      align-items:center
+    }
+
+    .three {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px
+    }
+
+    .light {
+      background:#f6f6f8
+    }
+
+    .dark {
+      background:#0e0e12;
+      color:#fff
+    }
+
+    .dark p,.dark li {
+      color:#b8b8c2
+    }
+
+    .dark h2 {
+      color:#fff
+    }
+
+    .dark .lead {
+      color:#b8b8c2
+    }
+
+    .dark .kicker {
+      color:#68A0FF
+    }
+
+    .card {
+      background:white;
+      border:1px solid #e9e9ee;
+      padding:26px;
+      border-radius:12px
+    }
+
+    .dark .card {
+      background:#19191f;
+      border-color:#303039
+    }
+
+    .card h3 {
+      margin:8px 0 10px;
+      font-size:19px
+    }
+
+    .card p {
+      font-size:14px
+    }
+
+    .num {
+      color:var(--pink);
+      font-weight:850;
+      font-size:30px
+    }
+
+    .bullets {
+      padding-left:20px
+    }
+
+    .bullets li {
+      margin-bottom:11px
+    }
+
+    .process-banner {
+      padding:42px 0;
+      text-align:center;
+      background:repeating-linear-gradient(145deg,#4D83F7 0,#4D83F7 50px,#2D6DF6 50px,#2D6DF6 110px);
+      color:white;
+      font-size:clamp(32px,5vw,60px);
+      font-weight:900;
+      letter-spacing:-2px
+    }
+
+    .media {
+      background:#1c1b22;
+      border:1px solid #33313a;
+      padding:12px;
+      border-radius:12px
+    }
+
+    .media img {
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:7px
+    }
+
+    .media.lightmedia {
+      background:#f1f1f4;
+      border-color:#e5e5ea
+    }
+
+    .caption {
+      font-size:12px;
+      color:#9999a7;
+      margin-top:9px
+    }
+
+    .dark .caption {
+      color:#aaaab7
+    }
+
+    .timeline {
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:10px;
+      margin-top:32px
+    }
+
+    .timeline .card {
+      padding:19px
+    }
+
+    .timeline strong {
+      display:block;
+      font-size:14px
+    }
+
+    .timeline p {
+      font-size:12px
+    }
+
+    .mock {
+      background:#19191f;
+      border:1px solid #35343e;
+      border-radius:14px;
+      padding:19px;
+      box-shadow:0 20px 60px #0005
+    }
+
+    .mockbar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid #33333d;
+      padding-bottom:14px;
+      margin-bottom:15px;
+      font-size:13px;
+      font-weight:800
+    }
+
+    .mockbar span {
+      color:#68A0FF;
+      font-size:11px
+    }
+
+    .metrics {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px
+    }
+
+    .metric {
+      border:1px solid #363640;
+      background:#22222b;
+      border-radius:8px;
+      padding:12px
+    }
+
+    .metric small {
+      display:block;
+      color:#aaaab7;
+      font-size:10px
+    }
+
+    .metric b {
+      font-size:clamp(14px,2vw,23px);
+      color:#fff
+    }
+
+    .chart {
+      display:flex;
+      align-items:end;
+      gap:9px;
+      height:140px;
+      margin-top:22px;
+      border-bottom:1px solid #555
+    }
+
+    .chart i {
+      flex:1;
+      background:linear-gradient(#5792FF,#1749B8);
+      border-radius:4px 4px 0 0
+    }
+
+    .chart i:nth-child(even) {
+      background:linear-gradient(#7AA7FF,#234D9F)
+    }
+
+    table {
+      border-collapse:collapse;
+      width:100%;
+      font-size:11px
+    }
+
+    th,td {
+      border-bottom:1px solid #393943;
+      padding:11px 6px;
+      text-align:left
+    }
+
+    th {
+      color:#aaaab7
+    }
+
+    td {
+      color:#eee
+    }
+
+    .up {
+      color:#5bd4ae
+    }
+
+    .down {
+      color:#88B0FF
+    }
+
+    .chat {
+      padding:13px;
+      border-radius:12px;
+      background:#282630;
+      margin:11px 0;
+      max-width:90%;
+      font-size:13px;
+      color:#e7e7eb
+    }
+
+    .chat.user {
+      background:#203D74;
+      margin-left:auto
+    }
+
+    .pill {
+      display:inline-block;
+      padding:8px 12px;
+      margin:5px 3px;
+      border:1px solid #2D6DF666;
+      border-radius:7px;
+      color:#A9C8FF;
+      font-size:12px
+    }
+
+    .shotrow {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+      margin-top:30px
+    }
+
+    .shot {
+      border:1px solid #3b3b45;
+      background:#19191f;
+      border-radius:12px;
+      padding:18px;
+      min-height:245px
+    }
+
+    .shot .mockbar {
+      font-size:12px
+    }
+
+    .shot p {
+      font-size:12px
+    }
+
+    .line {
+      height:9px;
+      background:#41414b;
+      border-radius:20px;
+      margin:11px 0
+    }
+
+    .line.p {
+      background:#2257C9;
+      width:65%
+    }
+
+    .tag {
+      display:inline-block;
+      color:#83B0FF;
+      border:1px solid #83B0FF55;
+      padding:4px 9px;
+      border-radius:50px;
+      font-size:10px
+    }
+
+    .statbar {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      margin-top:45px
+    }
+
+    .statbar b {
+      display:block;
+      font-size:48px;
+      line-height:1;
+      color:#2D6DF6
+    }
+
+    .statbar span {
+      font-size:12px
+    }
+
+    .footer {
+      padding:38px 0;
+      background:#0e0e12;
+      color:#9d9da9;
+      font-size:13px
+    }
+
+    .footer .container {
+      display:flex;
+      justify-content:space-between;
+      gap:20px
+    }
+
+    .fine {
+      font-size:12px;
+      color:#9696a2;
+      margin-top:25px
+    }
+
+    .dark .fine {
+      color:#a5a5b2
+    }
+
+    @media(max-width:800px) {
+      .hero-grid,.two {
+        grid-template-columns:1fr
+      }
+      .hero-grid {
+        padding:55px 0
+      }
+      .hero img {
+        width:100%
+      }
+      .three,.shotrow {
+        grid-template-columns:1fr 1fr
+      }
+      .timeline {
+        grid-template-columns:repeat(2,1fr)
+      }
+      .statbar {
+        grid-template-columns:repeat(2,1fr)
+      }
+    }
+
+    @media(max-width:520px) {
+      .section {
+        padding:58px 0
+      }
+      .topbar nav {
+        gap:10px;
+        font-size:10px
+      }
+      .hero h1 {
+        letter-spacing:-3px
+      }
+      .three,.shotrow,.timeline {
+        grid-template-columns:1fr
+      }
+      .statbar b {
+        font-size:37px
+      }
+      .two {
+        gap:25px
+      }
+      .footer .container {
+        flex-direction:column
+      }
+      .metric {
+        padding:7px
+      }
+      .metric b {
+        font-size:13px
+      }
+    }
+  
+/* Stakeholder recognition after UX/UI sign-off */
+.recognition{margin-top:48px;padding:32px 36px;background:linear-gradient(120deg,#f1f6ff,#ffffff);border:1px solid #dbe7ff;border-left:5px solid #2D6DF6;border-radius:18px;box-shadow:0 14px 34px rgba(45,109,246,.07)}
+.recognition-label{display:inline-block;color:#2D6DF6;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.recognition h3{font-size:clamp(23px,3vw,31px);letter-spacing:-.8px;line-height:1.25;margin:12px 0}
+.recognition p{font-size:16px;max-width:770px;color:#46556c;margin:0}
+.recognition-note{margin-top:18px!important;font-size:12px!important;color:#77869d!important}
+@media(max-width:520px){.recognition{padding:25px 21px}}
+
+/* Featured recognition highlight */
+.recognition{position:relative;overflow:hidden;margin:56px 0 20px;padding:48px 50px!important;background:linear-gradient(120deg,#102D67 0%,#205BD1 58%,#2D6DF6 100%)!important;border:1px solid #548CFF!important;border-left:0!important;border-radius:24px!important;box-shadow:0 24px 60px rgba(45,109,246,.25)!important;color:white}
+.recognition:after{content:"✦";position:absolute;right:25px;top:-42px;font-size:200px;line-height:1;color:rgba(255,255,255,.075);pointer-events:none}
+.recognition-label{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);color:#fff!important;border:1px solid rgba(255,255,255,.24);border-radius:30px;padding:8px 15px;letter-spacing:1.4px!important}
+.recognition h3{color:white!important;font-size:clamp(28px,4vw,43px)!important;max-width:720px;margin:24px 0 20px!important;letter-spacing:-1.4px!important}
+.recognition p{color:#E4EEFF!important;font-size:17px!important;max-width:750px;line-height:1.8}
+.recognition strong{color:#fff;background:rgba(255,255,255,.12);border-radius:4px;padding:1px 4px}
+.recognition-note{color:#BFD5FF!important;font-size:12px!important;margin-top:24px!important}
+@media(max-width:520px){.recognition{padding:32px 24px!important}.recognition:after{font-size:120px;right:-12px;top:0}}
+
+.button-scheme{border-radius: 3px;
+    padding: 16px 22px;
+    color: #fff;
+    font-size: 0.8rem;
+    line-height: 22px;
+    vertical-align: middle;
+    transition-property: color;
+    transition-duration: .15s;
+    font-weight: 400;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #2d6df6;
+    }
+</style>
+  </head>
+  <body>
+    <header class="topbar"><b>Nikhilesh<span>.</span></b>
+      <nav><a href="#about">About</a><a href="#process">Process</a><a href="#design">Design</a><a href="#outcome">Outcome</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Selected work · UX/UI Case Study</div>
+            <h1>Fin<span class="pink">AI</span>
+            </h1>
+            <h2>Making financial intelligence easier to explore, understand and act on.</h2>
+            
+            <p>NIQ Finance AI Transformation · Enterprise analytics experience</p>
+            <div>
+              <a href="portfolio.html" class="btn button-scheme d-none d-md-block mt-3"><i class="fa fa-chevron-left pr-2" aria-hidden="true">
+            </i> Back to Portfolio</a>
+          </div>
+            <!--<span class="badge">UX Research Thinking · Wireframing · UI Design</span>-->
+          </div>
+          <div><img src="niq_cs/fin_ai.svg"></div>
+        </div>
+      </section>
+      <section class="section" id="about">
+        <div class="container two">
+          <div><span class="kicker">01 · About the project</span>
+            <h2>Complex finance workflows. A clearer digital experience.</h2>
+            <p>FinAI is the portfolio name for the NIQ Finance AI Transformation work, an enterprise experience bringing financial performance, forecasting, AI commentary and approval workflows closer together.</p>
+            <p>The design focus was to help finance teams navigate dense data and understand changes while preserving detail and decision context.</p>
+          </div>
+          <div class="three" style="grid-template-columns:1fr 1fr;gap:12px">
+            <div class="card"><span class="num">20+</span>
+              <h3>Web screens</h3>
+              <p>Designed across finance workflows.</p>
+            </div>
+            <div class="card"><span class="num">UX/UI</span>
+              <h3>My role</h3>
+              <p>Wireframes, detailed UI and handoff.</p>
+            </div>
+            <div class="card"><span class="num">NIQ</span>
+              <h3>Client</h3>
+              <p>Finance AI Transformation.</p>
+            </div>
+            <div class="card"><span class="num">2026</span>
+              <h3>Project status</h3>
+              <p>Design sign-off reported in October.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section light">
+        <div class="container two">
+          <div><span class="kicker">02 · The problem</span>
+            <h2>Financial information is only useful when people can act on it.</h2>
+            <p>Users need to compare actuals and budgets, identify exceptions, interpret variance, and move between analysis and approval. Complex tables and disconnected tasks can make that journey harder.</p>
+            <ul class="bullets">
+              <li>High information density across financial views</li>
+              <li>Need for consistent filters and comparisons</li>
+              <li>AI explanations must remain connected to source data</li>
+              <li>Forecast decisions need visible workflow status</li>
+            </ul>
+          </div>
+          <div class="card" style="border-left:5px solid #2D6DF6"><span class="kicker">How might we?</span>
+            <h2 style="font-size:30px">Turn financial complexity into confident decisions?</h2>
+            <p>Give users a clear path from overview to analysis, commentary, and review.</p>
+          </div>
+        </div>
+      </section>
+    <!--<div class="process-banner">OUR DESIGN PROCESS</div>-->
+      <section class="section dark" id="process">
+        <div class="container"><span class="kicker">03 · Discover & define</span>
+          <h2>Understanding the workflows</h2>
+          <p class="lead">I translated business requirements into information hierarchy, page flows, table structures and review states. The user groups below represent workflow roles, not formally validated research personas.</p>
+          <div class="three" style="margin-top:30px">
+            <div class="card"><span class="num">01</span>
+              <h3>FP&A Analysts</h3>
+              <p>Compare actuals, budget and forecast; investigate variance; prepare commentary.</p>
+            </div>
+            <div class="card"><span class="num">02</span>
+              <h3>Finance Managers</h3>
+              <p>Review performance, exceptions, forecasts and key financial insights.</p>
+            </div>
+            <div class="card"><span class="num">03</span>
+              <h3>Approvers</h3>
+              <p>Track submission states, review supporting context and record decisions.</p>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="card"><span class="num">01</span><strong>Understand</strong>
+              <p>Business needs and tasks</p>
+            </div>
+            <div class="card"><span class="num">02</span><strong>Structure</strong>
+              <p>Navigation and flows</p>
+            </div>
+            <div class="card"><span class="num">03</span><strong>Sketch</strong>
+              <p>Low-fidelity concepts</p>
+            </div>
+            <div class="card"><span class="num">04</span><strong>Refine</strong>
+              <p>UI reviews and feedback</p>
+            </div>
+            <div class="card"><span class="num">05</span><strong>Handoff</strong>
+              <p>HTML/CSS and developers</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section dark" style="border-top:1px solid #303039">
+        <div class="container"><span class="kicker">04 · Ideation</span>
+          <h2>Sketch first. Refine the experience.</h2>
+          <p class="lead">Early layout exploration focused on dashboard hierarchy, dense financial tables, and the placement of AI-assisted commentary.</p>
+          <div class="media" style="margin-top:30px">
+            <img src="niq_cs/sketch.svg" class="">
+          </div>
+          
+          <p class="caption">Illustrative wireframe sketch recreated for portfolio storytelling, not an original NIQ artifact.</p>
+          <div class="three" style="margin-top:25px">
+            <div class="card">
+              <h3>Dashboard</h3>
+              <p>Prioritize KPIs, trends, and drill-down pathways.</p>
+            </div>
+            <div class="card">
+              <h3>Data grid</h3>
+              <p>Make comparison columns, filters and exceptions scannable.</p>
+            </div>
+            <div class="card">
+              <h3>AI insights</h3>
+              <p>Keep generated explanations adjacent to financial context.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section dark" id="design" style="background:#131318">
+        <div class="container"><span class="kicker">05 · Design solution</span>
+          <h2>From rough sketches to a consistent UI</h2>
+          <p class="lead">The following interface examples are conceptual recreations using sample data. They illustrate design intent rather than confidential product screenshots.</p>
+          <aside class="recognition" aria-label="Stakeholder appreciation after design sign-off">
+            <span class="recognition-label">Project recognition · Stakeholder feedback</span>
+            <h3>Stakeholder Appreciation After UX/UI Sign-off</h3>
+            <p>Following the successful UX/UI design sign-off for the NIQ Finance AI Transformation project, I received an <strong>appreciation email</strong> recognizing my contribution to the design work. This was a meaningful milestone after iterative reviews and close collaboration with stakeholders and developers.</p>
+            <p class="recognition-note">Summary of the recognition; the original email wording is not reproduced here.</p>
+          </aside>
+          <div class="two" style="margin-top:65px">
+            <div><span class="kicker">Feature 01</span>
+              <h2>Financial overview dashboard</h2>
+              <p>Quickly scan performance indicators, compare periods and identify areas worth investigating.</p>
+              <ul class="bullets">
+                <li>Clear metric grouping</li>
+                <li>Visual comparison of trends</li>
+                <li>Consistent navigation hierarchy</li>
+              </ul>
+            </div>
+            <div class="mock">
+              <div class="mockbar">Financial Overview <span>Monthly</span>
+              </div>
+              <div class="metrics">
+                <div class="metric"><small>Revenue</small><b>$12.8M</b>
+                </div>
+                <div class="metric"><small>Expenses</small><b>$8.4M</b>
+                </div>
+                <div class="metric"><small>Variance</small><b>+4.2%</b>
+                </div>
+              </div>
+              <div class="chart"><i style="height:45%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:83%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:78%"></i>
+              </div>
+            </div>
+          </div>
+          <div class="two" style="margin-top:100px">
+            <div class="mock">
+              <div class="mockbar">Variance Analysis <span>Actual vs Budget</span>
+              </div>
+              <table>
+                <tr><th>Category</th><th>Actual</th><th>Budget</th><th>Variance</th>
+                </tr>
+                <tr><td>Product A</td><td>$4.2M</td><td>$4.0M</td><td class="up">+5.0%</td>
+                </tr>
+                <tr><td>Product B</td><td>$3.1M</td><td>$3.3M</td><td class="down">−6.1%</td>
+                </tr>
+                <tr><td>Product C</td><td>$2.8M</td><td>$2.7M</td><td class="up">+3.7%</td>
+                </tr>
+                <tr><td>Services</td><td>$2.7M</td><td>$2.3M</td><td class="up">+17.4%</td>
+                </tr>
+              </table>
+            </div>
+            <div><span class="kicker">Feature 02</span>
+              <h2>Revenue & expense analysis</h2>
+              <p>Structured data tables support detailed comparisons while keeping important variance visible.</p>
+              <ul class="bullets">
+                <li>Aligned financial values</li>
+                <li>Positive and negative indicators</li>
+                <li>Space for filters and contextual actions</li>
+              </ul>
+            </div>
+          </div>
+          <div class="two" style="margin-top:100px">
+            <div><span class="kicker">Feature 03</span>
+              <h2>AI commentary and assistant</h2>
+              <p>Contextual prompts help users explore possible drivers of change and return to the underlying financial analysis.</p>
+              <ul class="bullets">
+                <li>Conversational follow-up</li>
+                <li>Clear AI interpretation vs source data</li>
+                <li>Suggested next actions</li>
+              </ul>
+            </div>
+            <div class="mock">
+              <div class="mockbar">✦ Finance AI Assistant <span>Insights</span>
+              </div>
+              <div class="chat user">What drove the change in revenue?</div>
+              <div class="chat">Compare actuals and budget by category to identify the largest contributors.</div>
+              <div class="chat">Suggested next step: Open variance analysis.</div>
+            </div>
+          </div>
+          <div class="two" style="margin-top:100px">
+            <div class="mock">
+              <div class="mockbar">Forecast Review <span>Pending review</span>
+              </div>
+              <div><span class="pill">Prepared</span><span class="pill">Submitted</span><span class="pill">Review</span><span class="pill">Decision</span>
+              </div>
+              <div class="chat">Review forecast changes, add commentary and capture the decision.</div>
+            </div>
+            <div><span class="kicker">Feature 04</span>
+              <h2>Forecasting & approvals</h2>
+              <p>Visible review stages help teams understand where a submission stands and which action comes next.</p>
+              <ul class="bullets">
+                <li>Workflow status visibility</li>
+                <li>Review and approval context</li>
+                <li>Role-aware action patterns</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section dark">
+        <div class="container"><span class="kicker">06 · UI design system</span>
+          <h2>A consistent visual language</h2>
+          <p class="lead">For this portfolio presentation, a dark interface and vibrant blue accents create a cohesive visual story inspired by the reference layout. These are presentation styling choices, not a claim about NIQ's production design system.</p>
+          <div class="two" style="margin-top:30px">
+            <div class="card">
+              <h3>Color palette</h3>
+              <div style="display:flex;gap:10px;margin-top:20px">
+                <div style="background:#2D6DF6;height:85px;flex:1;border-radius:8px">
+                </div>
+                <div style="background:#0e0e12;height:85px;flex:1;border:1px solid #555;border-radius:8px">
+                </div>
+                <div style="background:#292933;height:85px;flex:1;border-radius:8px">
+                </div>
+                <div style="background:#fff;height:85px;flex:1;border-radius:8px">
+                </div>
+              </div>
+              <p>Accent · Background · Surface · Contrast</p>
+            </div>
+            <div class="card">
+              <h3>Typography & components</h3>
+              <p style="font-size:32px;font-weight:850;color:#fff;margin:10px 0">Aa Bb Cc 123</p>
+              <p>Clear hierarchy, rounded cards, compact data tables, and consistent status indicators.</p><span class="pill">Selected</span><span class="pill">Pending</span><span class="pill">Approved</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="outcome">
+        <div class="container"><span class="kicker">07 · Outcomes & reflection</span>
+          <h2>Designed for clarity, consistency and confidence</h2>
+          <p class="lead">By October 2026, the UX/UI direction had received sign-off following multiple stakeholder reviews, and UI implementation was in progress. No measured user-efficiency or business-impact results are claimed.</p>
+          <div class="statbar">
+            <div><b>20+</b><span>Web screens designed</span>
+            </div>
+            <div><b>3</b><span>NIQ stakeholder demos</span>
+            </div>
+            <div><b>UX/UI</b><span>Design sign-off</span>
+            </div>
+            <div><b>1</b><span>Connected finance experience</span>
+            </div>
+          </div>
+          <div class="two" style="margin-top:65px">
+            <div>
+              <h3>My contribution</h3>
+              <ul class="bullets">
+                <li>Low-fidelity wireframes and user flows</li>
+                <li>High-fidelity UI design for enterprise screens</li>
+                <li>Static HTML/CSS layouts</li>
+                <li>Stakeholder iteration and developer collaboration</li>
+              </ul>
+            </div>
+            <div>
+              <h3>What I learned</h3>
+              <p>In data-heavy products, good UX is not about hiding information. It is about organizing detail, highlighting what matters, and giving users a clear path from insight to action.</p>
+            </div>
+          </div>
+          <p class="fine">Disclaimer: My intention is not to infringe on anyone's patents and copyrights. I use this portfolio to showcase my work & skills.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container"><strong>Nikhilesh Verma · UX/UI Designer</strong><span>FinAI / NIQ Finance AI Transformation · Portfolio Case Study</span>
+      </div>
+    </footer>
+  </body>
+</html>
